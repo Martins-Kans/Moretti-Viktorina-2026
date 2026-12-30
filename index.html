@@ -619,15 +619,26 @@ create table if not exists public.quiz_leaderboard (
       if (u === t) return 1;
       if (t.length >= 4 && (u.includes(t) || t.includes(u))) return 0.9;
 
-      const uTokens = new Set(u.split(' '));
-      const tTokens = t.split(' ');
-      const overlap = tTokens.filter(tok => uTokens.has(tok)).length;
+      // Neliela latviešu locījumu/galotņu pielaide īsiem vārdiem (piem., "kamaninas" vs "kamaninu")
+      const stem = (w) => (w.length > 5 ? w.replace(/(iem|ies|am|as|im|is|us|um|os|es|u|a|e|i)$/i, '') : w);
+
+      const uTokens = u.split(' ').filter(Boolean);
+      const tTokens = t.split(' ').filter(Boolean);
+      const uStems = new Set(uTokens.map(stem));
+      const overlap = tTokens.filter(tok => uTokens.includes(tok) || uStems.has(stem(tok))).length;
       const tokenRatio = tTokens.length ? overlap / tTokens.length : 0;
 
       const dist = levenshtein(u, t);
       const levRatio = 1 - dist / Math.max(u.length, t.length, 1);
 
       return Math.max(tokenRatio * 0.95, levRatio);
+    }
+
+    function splitAnswerParts(text) {
+      return (text || '')
+        .split(/\s*(?:,|;|\/|\+|&|\b(?:un|and|ir)\b)\s*/i)
+        .map(s => s.trim())
+        .filter(Boolean);
     }
 
     function evaluateAnswer(userAnswer, question) {
@@ -642,11 +653,33 @@ create table if not exists public.quiz_leaderboard (
 
       // 2 punktu jautājumiem ar diviem atsevišķiem komponentiem (piem., 4. un 25. jautājums)
       if (maxPts === 2 && alts.length >= 2) {
-        const matchedParts = alts.filter(part => similarityScore(trimmed, part) >= 0.72).length;
-        if (matchedParts >= 2) {
+        const userParts = splitAnswerParts(trimmed);
+        const partsToCheck = userParts.length > 1 ? userParts : [trimmed];
+
+        const matchedTargets = new Set();
+        for (const part of partsToCheck) {
+          let bestIdx = -1;
+          let bestScore = 0;
+          alts.forEach((target, idx) => {
+            const score = Math.max(
+              similarityScore(part, target),
+              similarityScore(trimmed, target)
+            );
+            if (score > bestScore) {
+              bestScore = score;
+              bestIdx = idx;
+            }
+          });
+          if (bestIdx !== -1 && bestScore >= 0.62) {
+            matchedTargets.add(bestIdx);
+          }
+        }
+
+        const matchedCount = matchedTargets.size;
+        if (matchedCount >= 2) {
           return { status: 'correct', points: 2, maxPoints: 2 };
         }
-        if (matchedParts === 1) {
+        if (matchedCount === 1) {
           return { status: 'partial', points: 1, maxPoints: 2 };
         }
       }
