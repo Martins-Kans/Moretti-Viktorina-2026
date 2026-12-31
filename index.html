@@ -250,6 +250,10 @@
           <div class="text-sm space-y-1">
             <p><span class="text-zinc-700 font-medium">Tava atbilde:</span> <strong id="userAnswerEcho" class="text-zinc-950"></strong></p>
             <p><span class="text-zinc-700 font-medium">Pareizā atbilde:</span> <strong id="correctAnswerEcho" class="text-zinc-950"></strong></p>
+            <div id="infoEchoWrap" class="hidden pt-2 mt-2 border-t border-zinc-900/15">
+              <p class="text-xs uppercase tracking-wider font-bold text-amber-900 mb-0.5">Info</p>
+              <p id="infoEcho" class="text-sm text-zinc-800 leading-relaxed"></p>
+            </div>
           </div>
 
           <!-- Manuāla punktu korekcija (0, 1 vai 2 atkarībā no maxPoints) -->
@@ -403,32 +407,32 @@
     };
 
     const DEFAULT_QUESTIONS = [
-      { id: 1, q: "Nosauc Latvijas 2026. gada dzīvnieku.", a: "Parastais krupis", alt: [], points: 1 },
-      { id: 2, q: "2026. gadā notiek FIFA futbola čempionāts. Kura valsts otro reizi vēsturē iegūst čempiona titulu, pārspējot finālā Argentīnu?", a: "Spānija", alt: [], points: 1 },
-      { id: 3, q: "Kura valsts pirmo reizi uzvarēja 2026. gada Eirovīzijas dziesmu konkursā ar dziesmu \"Bangaranga\"?", a: "Bulgārija", alt: [], points: 1 },
-      { id: 4, q: "2026. gadā Itālijā notiek Olimpiskās spēles. Latvija izcīna divas medaļas: sudraba un bronzas. Nosauciet sporta veidus, kurās izdodas izcīnīt medaļas:", a: "kamaniņas un šorttreks", alt: ["kamaniņu sports un ātrslidošana", "kamaniņas", "šorttreks", "kamaniņu sports", "ātrslidošana"], points: 2 },
-      { id: 5, q: "Gada pirmajā pusē no mums aiziet kāds pasaulslavens cilvēks. Vai pareizāk būtu teikt: \"Viņš liek mums visiem aiziet prom no viņa, nevis otrādi.\" :) Nosauciet viņu.", a: "Čaks Noriss", alt: [], points: 1 },
-      { id: 6, q: "1. aprīlī NASA startē vēsturisku misiju, kuras laikā aplido mēnesi 6545km attālumā un pārspēj Apollo 13 rekordu par tālāko lidojumu kosmosā. Kā sauca šo misiju?", a: "Artemis 2", alt: [], points: 1 },
-      { id: 7, q: "Februārī divas valstis izdomā \"uzspēlēt\" kariņu ar kādu citu valsti, tādējādi izveidojot pasaulslavenu \"pudeles kakliņu\", kas uz laiku sašaurina svarīgu pasaules \"asinsriti\". Nosauciet šo \"pudeles kakliņu\".", a: "Hormuzas šaurums", alt: [], points: 1 },
-      { id: 8, q: "15. saeimas vēlēšanās bija zema vēlētāju aktivitāte. Apvienotais saraksts sasniedz procentuāli augstāko iegūto balsu skaitu: 35,29% no nodotajām balsīm. Bet tas nav lielākais absolūtais balsu skaits, ko kāda partija ir saņēmusi. 1993. gadā 5. saeimas vēlēšanās kāda partija saņem 362473 balsis, kas ir absolūtais rekords. Nosauciet šo partiju.", a: "Latvijas ceļš", alt: [], points: 1 },
-      { id: 9, q: "Kādu vēsturisku sasniegumu 2026. gada ziemas paraolimpiskajās spēlēs guva Latvijas ratiņkrēslu kērlingisti Poļina Rožkova un Agris Lasmans?", a: "Pirmā medaļa Latvijai ziemas paraolimpiskajās spēlēs.", alt: ["Pirmā medaļa ziemas paraolimpiskajās spēlēs"], points: 1 },
-      { id: 10, q: "2. janvārī Latvija sāka divu gadu pilnvaru termiņu kādas nozīmīgas starptautiskas organizācijas Drošības padomē. Nosauciet organizāciju.", a: "Apvienoto Nāciju Organizācijas Drošības padome", alt: ["ANO"], points: 1 },
-      { id: 11, q: "Augusta sākumā kādu nacionālo parku izskraida dalībnieki no vairāk kā 50 valstīm, kas ir vēsturiski pirmais šāda veida (UTMB) skrējiens Latvijā. Nosauciet parku, kurā notiek skrējiens.", a: "Gaujas Nacionālais parks", alt: [], points: 1 },
-      { id: 12, q: "22. augustā Latvijā plosās pēdējo 20 gadu laikā spēcīgākā vētra, kas bez elektrības pat uz vairākām dienām atstāj ap 277 tūkstošu mājsaimniecību. Kāds vārds tika piešķirts vētrai?", a: "Priska", alt: [], points: 1 },
-      { id: 13, q: "Šogad vadot automašīnu alkohola reibumā tika pieķerts gan Normunds Rutulis, gan labklājības ministrs Reinis Uzulnieks. Cik promiles (veselas) tika konstatētas Reiņa izelpā?", a: "Trīs", alt: ["3"], points: 1 },
-      { id: 14, q: "Šogad kāds prezidents piespiedu kārtā pameta savu posteni. Nosauciet šo uzņēmumu", a: "Latvijas mobilais telefons", alt: ["LMT"], points: 1 },
-      { id: 15, q: "Maijā, mēģinot iekarot šo virsotni, iet bojā trīs alpīnisti no Latvijas. Nosauciet virsotni, kuru tie vēlējās iekarot?", a: "Denali", alt: [], points: 1 },
-      { id: 16, q: "Gada sākumā no mums aiziet kāda slavena dāma Latvijā un Eiropā. Un iznāk arī filma par viņu. Kā sauc šo personu?", a: "Uļjana Semjonova", alt: ["Uļa"], points: 1 },
-      { id: 17, q: "2026. gada 1. februārī Losandželosā notikušajā 68. balvu pasniegšanas ceremonijā latviešu diriģents Andris Nelsons ieguva divas godalgas, papildinot savu karjeras kolekciju līdz piecām statuetēm. Nosauciet šo pasniegšanas ceremoniju.", a: "Grammy", alt: [], points: 1 },
-      { id: 18, q: "26. augustā Nepālā notiek liela traģēdija, kad bojā iet arī 33 Latvijas valsts piederīgie. Kas izraisīja jeb uzsāka šo dabas dabas kataklizmu?", a: "Ledus gabals", alt: ["ledus", "Ledus"], points: 1 },
-      { id: 19, q: "Pēc 16. gadu valdīšanas no varas Ungārijā tiek \"atbrīvots\" Viktors Orbāns. Nosauciet jaunā premjerministra uzvārdu.", a: "Maģars", alt: [], points: 1 },
-      { id: 20, q: "No janvāra ar Eiro mēs varam norēķināties nu jau 21. valstī (+1). Nosauciet valsti, kas pievienojās šogad eirozonai.", a: "Bulgārija", alt: [], points: 1 },
-      { id: 21, q: "Septembrī tika paziņots par jaunas, aptuveni 362 miljonus gadus senas devona perioda plaušzivju sugas — Jumisodus latus — atklāšanu Latvijā. Fosilija tika atrasta Kurzemē, Cieceres upes baseinā, un nosaukta par godu kādai latviešu dievībai. Nosauciet šo dievību.", a: "Jumis", alt: [], points: 1 },
-      { id: 22, q: "Interesanti, ka šī gada laikā vēl kāds prezidents ir \"spiests pamest\" savu posteni. Nosauciet valsti, kuru viņam nācās pamest.", a: "Venecuēla", alt: [], points: 1 },
-      { id: 23, q: "ASV notiek vidustermiņa vēlēšanas, kur pēc 20 gadu pārtraukum šī partija iegūst pārsvaru gan senātā, gan pārstāvju palātā. Nosauciet partiju.", a: "Demokrātu partija", alt: ["demokrāti"], points: 1 },
-      { id: 24, q: "12. Janvārī svētkus svin kāda ievērojama persona un liela daļa Latvijas sabiedrības un mediji sveic jubilāru dzimšanas dienā, lai gan mākslinieks vairs aktīvi neuzstājas un jubilejas koncertu nesniedza. Cik gadu jubileju svin šis jubilārs?", a: "90", alt: [], points: 1 },
-      { id: 25, q: "Aizputē šogad notika kāda interesanta sadursme starp divām būtnēm, kas izsauc plašu ažiotāžu sabiedriskajos mēdijos. Nosauciet šīs būtnes.", a: "Ezis un āpsis", alt: ["Ezis", "Āpsis"], points: 2 },
-      { id: 26, q: "Šis gads iezīmējas arī ar straujiem kiberincedenta pieaugumiem, kas skar arī vietējos uzņēmumus: CSDD, Airbaltic, LVM utt. Arī pasaulē notiek vairāki lieli incidenti (Binance, PHP, Canvas, Danfoss), bet vienu no mēnešiem nosauc līdzīgi kā \"Black Friday\" dēļ daudzajiem notikumiem. Nosauciet šo mēnesi.", a: "Oktobris", alt: [], points: 1 }
+      { id: 1, q: "Nosauc Latvijas 2026. gada dzīvnieku.", a: "Parastais krupis", alt: [], points: 1, info: "Šie jautājumi par Latvijas gada dzīvniekiem ir klasika viktorīnā, bet cerams tas ļauj vairāk iepazīt mūsu dabu. :)" },
+      { id: 2, q: "2026. gadā notiek FIFA futbola čempionāts. Kura valsts otro reizi vēsturē iegūst čempiona titulu, pārspējot finālā Argentīnu?", a: "Spānija", alt: [], points: 1, info: "Lai arī cerība bija, ka Argentīna izcīnīs divus pēc kārtas čempionu titulus, tomēr Spānija uzvarēja un bija lielas svinības visā Spānijā." },
+      { id: 3, q: "Kura valsts pirmo reizi uzvarēja 2026. gada Eirovīzijas dziesmu konkursā ar dziesmu \"Bangaranga\"?", a: "Bulgārija", alt: [], points: 1, info: "Bulgārijai šī bija pirmā uzvara vēsturē, kas bija vēsturisks notikums itk mazai valstij. Līdzīgi kā tas bija Latvijai." },
+      { id: 4, q: "2026. gadā Itālijā notiek Olimpiskās spēles. Latvija izcīna divas medaļas: sudraba un bronzas. Nosauciet sporta veidus, kurās izdodas izcīnīt medaļas:", a: "kamaniņas un šorttreks", alt: ["kamaniņu sports un ātrslidošana", "kamaniņas", "šorttreks", "kamaniņu sports", "ātrslidošana"], points: 2, info: "Jbekuras olimpiskās spēles ir viens no gada nozīmīgākajiem notikumiem. Un divas medaļas priekš Latvijas ir ļoti labs sniegums, kas ir pelnījis par to atcerēties biežāk." },
+      { id: 5, q: "Gada pirmajā pusē no mums aiziet kāds pasaulslavens cilvēks. Vai pareizāk būtu teikt: \"Viņš liek mums visiem aiziet prom no viņa, nevis otrādi.\" :) Nosauciet viņu.", a: "Čaks Noriss", alt: [], points: 1, info: "Jā, tas ir, bija un būs: Čaks Noriss. Diemžēl šis slavenais tēls palūdza mūs pārējos aiziet no viņa pasaules. Bet joki un viņa spējas paliks starp mums vēl ilgi. Turpmāk paliks jokos, seriālos un memēs ar mums." },
+      { id: 6, q: "1. aprīlī NASA startē vēsturisku misiju, kuras laikā aplido mēnesi 6545km attālumā un pārspēj Apollo 13 rekordu par tālāko lidojumu kosmosā. Kā sauca šo misiju?", a: "Artemis 2", alt: [], points: 1, info: "Neskaitot šos nozīmīgos faktus par  mēness aplidošanu un tālāko lidojumu kādu cilvēce ir veikusi. Šis ir tikai solis tālākā kosmosa dzīvē, kas ar vien vairāk ieskrienas saistībā ar tehnoloģiju izvietošanu tajā." },
+      { id: 7, q: "Februārī divas valstis izdomā \"uzspēlēt\" kariņu ar kādu citu valsti, tādējādi izveidojot pasaulslavenu \"pudeles kakliņu\", kas uz laiku sašaurina svarīgu pasaules \"asinsriti\". Nosauciet šo \"pudeles kakliņu\".", a: "Hormuzas šaurums", alt: [], points: 1, info: "Laikam jau abi lielie karotāji nebiji sarēķinājuši iespējamos riskus un B variantus, kas sākās pēc ASV un Izraēlas uzsāktā kara ar Irānu, kas būtiski ietekmēja pasaules tirgus ar naftas, dabasgāzes un citu derīgo izrakteņu piegādi caur Hormūzas šaurumu. Tādējādi pelnīti nonācis sī gada topā. :)" },
+      { id: 8, q: "15. saeimas vēlēšanās bija zema vēlētāju aktivitāte. Apvienotais saraksts sasniedz procentuāli augstāko iegūto balsu skaitu: 35,29% no nodotajām balsīm. Bet tas nav lielākais absolūtais balsu skaits, ko kāda partija ir saņēmusi. 1993. gadā 5. saeimas vēlēšanās kāda partija saņem 362473 balsis, kas ir absolūtais rekords. Nosauciet šo partiju.", a: "Latvijas ceļš", alt: [], points: 1, info: "Ņemot vērā, ka šajās vēlēšanās ar ļoti būtisku pārsvaru uzvarēja \"Apvienotais saraksts\", kas procentuāli deva ļoti lielu iegūto balsu skaitu pret zemo vēlētāju aktivitāti (nedaudz zem 52%). Bet bija interesanti paskatīties, ka absolūtajos ciparos šis skaitlis nebija lielākais un ieņēma itkai 3. vietu absolūtajā vērtējumā, cik viena partija ir saņēmusi balsis." },
+      { id: 9, q: "Kādu vēsturisku sasniegumu 2026. gada ziemas paraolimpiskajās spēlēs guva Latvijas ratiņkrēslu kērlingisti Poļina Rožkova un Agris Lasmans?", a: "Pirmā medaļa Latvijai ziemas paraolimpiskajās spēlēs.", alt: ["Pirmā medaļa ziemas paraolimpiskajās spēlēs"], points: 1, info: "Šī ir pirmā izcīnītā medaļa, ko Latvija ir ieguvusi ziemas paraolimpiskajās spēlēs, tāpēc ir pelnījusi nonākt šī gada topā dēļ šī vēsturiskā fakta." },
+      { id: 10, q: "2. janvārī Latvija sāka divu gadu pilnvaru termiņu kādas nozīmīgas starptautiskas organizācijas Drošības padomē. Nosauciet organizāciju.", a: "Apvienoto Nāciju Organizācijas Drošības padome", alt: ["ANO"], points: 1, info: "Lai arī neeasam patstāvīgie biedri, tomēr priekš tik mazas valsts, šis ir vērā ņemams fakts." },
+      { id: 11, q: "Augusta sākumā kādu nacionālo parku izskraida dalībnieki no vairāk kā 50 valstīm, kas ir vēsturiski pirmais šāda veida (UTMB) skrējiens Latvijā. Nosauciet parku, kurā notiek skrējiens.", a: "Gaujas Nacionālais parks", alt: [], points: 1, info: "Jā, arī es piedalījos šajā parka izskraidīšanā. Bet tā kā tas bija pasaules čempionāta posms, kas pirmo reizi notika Latvijā, arī tas ir pelnījis vietu šajā topā. Ceram, ka Latvija var vēl vairāk sarīkot šādu pasaules līmeņu pasākumus, kā to jau pierāda citi čempionāti un posmi." },
+      { id: 12, q: "22. augustā Latvijā plosās pēdējo 20 gadu laikā spēcīgākā vētra, kas bez elektrības pat uz vairākām dienām atstāj ap 277 tūkstošu mājsaimniecību. Kāds vārds tika piešķirts vētrai?", a: "Priska", alt: [], points: 1, info: "Vētra savu spēku parādīja labi un lika apdomāt daudziem par rezerves barošanas avotiem, jo arī daudzas lielās pilsētas palika bez elektrības pat vairāk kā dienakti. Tāpēc ļāva saprast savas spējas citiem šādiem gadījumiem un sagatavoties labāk." },
+      { id: 13, q: "Šogad vadot automašīnu alkohola reibumā tika pieķerts gan Normunds Rutulis, gan labklājības ministrs Reinis Uzulnieks. Cik promiles (veselas) tika konstatētas Reiņa izelpā?", a: "Trīs", alt: ["3"], points: 1, info: "Slavenāks varbūt bija Rutuļa video, bet ne mazāk slavens bija ministra \"izbrauciens\". :D" },
+      { id: 14, q: "Šogad kāds prezidents piespiedu kārtā pameta savu posteni. Nosauciet šo uzņēmumu", a: "Latvijas mobilais telefons", alt: ["LMT"], points: 1, info: "Jā, šis notikums nāca jau šī gada nogalē un daudziem radīja neizpratni un raidīja pārmetumus lēmumu pieņēmēju virzienā. Lēmuma pamatojums un skaidrojums iztrūka šajā procesā, tāpēc arī nonāk mūsu gada topā." },
+      { id: 15, q: "Maijā, mēģinot iekarot šo virsotni, iet bojā trīs alpīnisti no Latvijas. Nosauciet virsotni, kuru tie vēlējās iekarot?", a: "Denali", alt: [], points: 1, info: "Kalnā kāpšana vienmēr ir bijusi bīstama,bet diemžēļ no tās nav pasargāti neviens. Šis bija tiešām traģisks gadījums, ņemot vērā, ka arī mani draugi ir kāpuši šajā virsotnē, kas neskatoties uz ne pārāk lielo augstumu ir viena no grūtākajām virsotnēm, jo atrodas ļoti tālu ziemeļos un ir pakļauta skarbiem laikapstākļiem." },
+      { id: 16, q: "Gada sākumā no mums aiziet kāda slavena dāma Latvijā un Eiropā. Un iznāk arī filma par viņu. Kā sauc šo personu?", a: "Uļjana Semjonova", alt: ["Uļa"], points: 1, info: "Šis fakts iespējams netika ļoti bieži apskatīts sabiedriskajos mēdijos, bet Uļa noteikti ir pelnījusi atcerēties par sevi un to, ko viņa ir izdarījusi. Noteikti ir prieks redzēt arī to, ka ir izdota filma par viņu un arī citas filmas par basketbolu un sportu." },
+      { id: 17, q: "2026. gada 1. februārī Losandželosā notikušajā 68. balvu pasniegšanas ceremonijā latviešu diriģents Andris Nelsons ieguva divas godalgas, papildinot savu karjeras kolekciju līdz piecām statuetēm. Nosauciet šo pasniegšanas ceremoniju.", a: "Grammy", alt: [], points: 1, info: "Šis noteikti arī ir būtisks mūsu kultūras dzīves fakts, kas varbūt maz rezonēja apkārt sociālajos tīklos, bet tieši tāpēc ir vērts par to atcerēties." },
+      { id: 18, q: "26. augustā Nepālā notiek liela traģēdija, kad bojā iet arī 33 Latvijas valsts piederīgie. Kas izraisīja jeb uzsāka šo dabas dabas kataklizmu?", a: "Ledus gabals", alt: ["ledus", "Ledus"], points: 1, info: "Jā, šogad vēl viena traģēdīja pāršalca ziņu virsrakstus visā pasaulē un, diemžēl, arī būtiski skāra Latviju. Pēc ši brīža informācijas, plūdu izraisītājs ir bijis atlūzis ledus gabals, kas ir iegāzies kalnu ezerā un tādējādi izraisījis plūdus." },
+      { id: 19, q: "Pēc 16. gadu valdīšanas no varas Ungārijā tiek \"atbrīvots\" Viktors Orbāns. Nosauciet jaunā premjerministra uzvārdu.", a: "Maģars", alt: [], points: 1, info: "Ungārija bija viena no divām valstīm, kas bieži bloķēja EU atbalstu Ukrainai.  Tāpēc ļoti būtisks ir fakts, ka vēlētājiem izdevās veikt valdības maiņu un vērts atzīmēt, ka jaunā premjerministra uzvārds ir līdzīgs ar iesauku, ar kuru pazīst slavenu Ukraiņu karavīru, kas vada dronu nodaļu. Slava Ukrainai." },
+      { id: 20, q: "No janvāra ar Eiro mēs varam norēķināties nu jau 21. valstī (+1). Nosauciet valsti, kas pievienojās šogad eirozonai.", a: "Bulgārija", alt: [], points: 1, info: "Turpmāk braucot uz Bulgāriju, varēsim izmantot arī Eiro valūtu tur. Šis ir mazāk dzirdēts, bet noteikti ceļošanas vārdā vērā ņemams fakts." },
+      { id: 21, q: "Septembrī tika paziņots par jaunas, aptuveni 362 miljonus gadus senas devona perioda plaušzivju sugas — Jumisodus latus — atklāšanu Latvijā. Fosilija tika atrasta Kurzemē, Cieceres upes baseinā, un nosaukta par godu kādai latviešu dievībai. Nosauciet šo dievību.", a: "Jumis", alt: [], points: 1, info: "Atbilde jau bija iekļauta jautājumā, kur Jumis jau ir iekļauts jaunā nosaukuma daļā. Mazāk zināms, bet arī fakts no Latvijas, ko, manurpāt, ir vērts pieminēt." },
+      { id: 22, q: "Interesanti, ka šī gada laikā vēl kāds prezidents ir \"spiests pamest\" savu posteni. Nosauciet valsti, kuru viņam nācās pamest.", a: "Venecuēla", alt: [], points: 1, info: "Jā, gandrīz kā ar ceļamkrānu piebruakt un izcelt no vienas valsts tās līderi. Tā šī gada sākumā ASV izdevās veikt militāro operāciju, lai apcietinātu Venecuēlas prezindentu Maduro." },
+      { id: 23, q: "ASV notiek vidustermiņa vēlēšanas, kur pēc 20 gadu pārtraukum šī partija iegūst pārsvaru gan senātā, gan pārstāvju palātā. Nosauciet partiju.", a: "Demokrātu partija", alt: ["demokrāti"], points: 1, info: "Šis bija noteikti gaidīts un vēsturisks moments, jo daudzos šatos, kur gadu desmitiem bija valdījuši republikāņi, uzvarēja demokrāti." },
+      { id: 24, q: "12. Janvārī svētkus svin kāda ievērojama persona un liela daļa Latvijas sabiedrības un mediji sveic jubilāru dzimšanas dienā. Cik gadu jubileju svin šis jubilārs?", a: "90", alt: [], points: 1, info: "Perosna, par kuru ir jautājums ir Raimonds Pauls. Gada sākumā praktiski visos mēdijos šajā datumā tika sveikts Maestro, atskaņota viņa mūzika un vēlēti laimes vēlējumi. Pats maestro gan koncertu nesniedza, jo 2025. gada beigās viņam tika veikta sirds operācija. Novēlam Maestro veselību un iespēju kāpt uz skatuves arī pēc savas 90-tās dzimšanas dienas." },
+      { id: 25, q: "Aizputē šogad notika kāda interesanta sadursme starp divām būtnēm, kas izsauc plašu ažiotāžu sabiedriskajos mēdijos. Nosauciet šīs būtnes.", a: "Ezis un āpsis", alt: ["Ezis", "Āpsis"], points: 2, info: "Šis bija smieklīgs video, kas bija nonācis dažādos sižetos par āpša un eža satikšanos." },
+      { id: 26, q: "Šis gads iezīmējas arī ar straujiem kiberincedenta pieaugumiem, kas skar arī vietējos uzņēmumus: CSDD, Airbaltic, LVM utt. Arī pasaulē notiek vairāki lieli incidenti (Binance, PHP, Canvas, Danfoss), bet vienu no mēnešiem nosauc līdzīgi kā \"Black Friday\" dēļ daudzajiem notikumiem. Nosauciet šo mēnesi.", a: "Oktobris", alt: [], points: 1, info: "Jā, šogad saistībā ar AI attīsītbu arvien biežāk saņēmām informāciju par dažādiem kiberdrošības riskiem un gadījumiem. Cerēsim uz tik pat veiksmīgu kiberdrošības attīstību pateicoties AI, lai nākamajā gadā to ir mazāk. Esam droši." }
     ];
 
     // =====================================================================
@@ -515,7 +519,8 @@
               q: row.q || '',
               a: row.a || '',
               alt: Array.isArray(row.alt) ? row.alt : [],
-              points: Number(row.points) === 2 ? 2 : 1
+              points: Number(row.points) === 2 ? 2 : 1,
+              info: row.info || DEFAULT_QUESTIONS[idx]?.info || ''
             }));
             return;
           }
@@ -528,7 +533,10 @@
         try {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            questions = parsed;
+            questions = parsed.map((row, idx) => ({
+              ...row,
+              info: row.info || DEFAULT_QUESTIONS[idx]?.info || ''
+            }));
             return;
           }
         } catch (_) {}
@@ -806,6 +814,17 @@
       document.getElementById('feedbackPoints').textContent = `+${record.points} / ${record.maxPoints} pt`;
       document.getElementById('userAnswerEcho').textContent = record.userAnswer;
       document.getElementById('correctAnswerEcho').textContent = record.correctAnswer;
+
+      const infoWrap = document.getElementById('infoEchoWrap');
+      const infoEl = document.getElementById('infoEcho');
+      if (record.info) {
+        infoEl.textContent = record.info;
+        infoWrap.classList.remove('hidden');
+      } else {
+        infoEl.textContent = '';
+        infoWrap.classList.add('hidden');
+      }
+
       renderManualOverrideButtons(record);
     }
 
@@ -852,6 +871,7 @@
         question: q.q,
         userAnswer: raw || '(nav atbildēts)',
         correctAnswer: q.a,
+        info: q.info || '',
         status: evalRes.status,
         points: evalRes.points,
         maxPoints: evalRes.maxPoints
@@ -912,41 +932,37 @@
       ).join('');
 
       const list = document.getElementById('resultDetailsList');
-      list.innerHTML = entry.details.map(d => `
+      list.innerHTML = entry.details.map(d => {
+        const infoText = d.info || questions[d.number - 1]?.info || '';
+        return `
         <div class="p-4 rounded-2xl bg-white/85 border border-zinc-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="text-xs font-bold text-amber-900">Jautājums #${d.number}</div>
             <div class="text-sm font-semibold text-zinc-950">${escapeHtml(d.question)}</div>
             <div class="text-xs text-zinc-700">Tava atbilde: <span class="text-zinc-950 font-medium">${escapeHtml(d.userAnswer)}</span></div>
             <div class="text-xs text-zinc-700">Pareizā: <span class="text-emerald-900 font-semibold">${escapeHtml(d.correctAnswer)}</span></div>
+            ${infoText ? `<div class="text-xs text-zinc-700 pt-1 border-t border-zinc-200"><span class="font-bold text-amber-900">Info:</span> ${escapeHtml(infoText)}</div>` : ''}
           </div>
           <span class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold sq-${d.status}">
             ${d.points} / ${d.maxPoints} pt
           </span>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
-      renderTop3();
-      renderLeaderboard();
+      launchFireworks(3000);
       showScreen('result');
-      triggerFireworks(3100);
+      await loadLeaderboard(false);
     }
 
     // =====================================================================
-    // ~3 SEKUNŽU SALŪTA EFEKTS BEIGU EKRĀNĀ
+    // SALŪTA EFEKTS (Canvas, ~3 sekundes)
     // =====================================================================
-    let fireworksRafId = null;
-
-    function triggerFireworks(durationMs = 3100) {
+    function launchFireworks(durationMs = 3000) {
       const canvas = document.getElementById('fireworksCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      if (fireworksRafId) {
-        cancelAnimationFrame(fireworksRafId);
-        fireworksRafId = null;
-      }
+      canvas.classList.remove('hidden');
 
       const resize = () => {
         canvas.width = window.innerWidth;
@@ -955,134 +971,154 @@
       resize();
       window.addEventListener('resize', resize);
 
-      canvas.classList.remove('hidden');
-      const colors = ['#d97706', '#16a34a', '#dc2626', '#2563eb', '#eab308', '#db2777'];
+      const colors = ['#f59e0b', '#16a34a', '#ef4444', '#3b82f6', '#eab308', '#ec4899'];
       const particles = [];
-      const start = performance.now();
+      const endTime = performance.now() + durationMs;
 
-      const spawnBurst = () => {
-        const x = canvas.width * (0.18 + Math.random() * 0.64);
-        const y = canvas.height * (0.16 + Math.random() * 0.36);
+      function spawnBurst() {
+        const cx = canvas.width * (0.18 + Math.random() * 0.64);
+        const cy = canvas.height * (0.16 + Math.random() * 0.36);
         const color = colors[Math.floor(Math.random() * colors.length)];
         for (let i = 0; i < 36; i++) {
-          const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.25;
-          const speed = 2.2 + Math.random() * 4.8;
+          const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.2;
+          const speed = 1.8 + Math.random() * 4.5;
           particles.push({
-            x,
-            y,
+            x: cx,
+            y: cy,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             alpha: 1,
-            radius: 2 + Math.random() * 2.4,
-            color
+            color,
+            size: 2 + Math.random() * 2.5
           });
         }
-      };
+      }
 
       spawnBurst();
-      const burstInterval = setInterval(() => {
-        if (performance.now() - start < durationMs - 650) {
-          spawnBurst();
-        }
-      }, 480);
+      let lastBurst = performance.now();
 
-      const step = (now) => {
+      function frame(now) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (now < endTime && now - lastBurst > 420) {
+          spawnBurst();
+          lastBurst = now;
+        }
+
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.085;
+          p.vy += 0.06;
           p.vx *= 0.985;
-          p.alpha -= 0.017;
+          p.alpha -= 0.016;
+
           if (p.alpha <= 0) {
             particles.splice(i, 1);
             continue;
           }
-          ctx.save();
+
           ctx.globalAlpha = Math.max(0, p.alpha);
           ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
           ctx.fill();
-          ctx.restore();
         }
+        ctx.globalAlpha = 1;
 
-        if (now - start < durationMs || particles.length > 0) {
-          fireworksRafId = requestAnimationFrame(step);
+        if (now < endTime || particles.length > 0) {
+          requestAnimationFrame(frame);
         } else {
-          clearInterval(burstInterval);
           window.removeEventListener('resize', resize);
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           canvas.classList.add('hidden');
-          fireworksRafId = null;
         }
-      };
+      }
 
-      fireworksRafId = requestAnimationFrame(step);
+      requestAnimationFrame(frame);
     }
 
     // =====================================================================
-    // UI RENDERĒŠANA (TOP 3, KOPVĒRTĒJUMS, STATISTIKA)
+    // STATISTIKA, TOP 3 UN KOPVĒRTĒJUMA TABULA
     // =====================================================================
     function updateHomeStats() {
-      const maxScore = questions.reduce((sum, q) => sum + (Number(q.points) === 2 ? 2 : 1), 0);
-      document.getElementById('statQuestionsCount').textContent = questions.length;
-      document.getElementById('statMaxScore').textContent = maxScore;
+      const totalQ = questions.length;
+      const maxPts = questions.reduce((acc, q) => acc + (Number(q.points) === 2 ? 2 : 1), 0);
+      document.getElementById('statQuestionsCount').textContent = totalQ;
+      document.getElementById('statMaxScore').textContent = maxPts;
     }
 
     function renderTop3() {
-      const medals = ['🥇', '🥈', '🥉'];
       const container = document.getElementById('top3Block');
+      if (!container) return;
+
+      const medals = ['1. vieta', '2. vieta', '3. vieta'];
       const top = leaderboard.slice(0, 3);
-      if (top.length === 0) {
+
+      if (!top.length) {
         container.innerHTML = `
-          <div class="col-span-full text-center text-xs sm:text-sm text-zinc-700 py-3 rounded-2xl bg-zinc-200/80 border border-zinc-300">
-            Vēl nav neviena rezultāta — esi pirmais!
-          </div>`;
+          <div class="col-span-full p-4 rounded-2xl bg-white/70 border border-zinc-300 text-center text-sm text-zinc-700">
+            Vēl nav neviena reģistrēta rezultāta. Esi pirmais!
+          </div>
+        `;
         return;
       }
-      container.innerHTML = top.map((row, i) => `
-        <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/85 border border-zinc-300">
-          <span class="text-2xl">${medals[i]}</span>
-          ${row.photo ? `<img src="${row.photo}" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-zinc-300" alt="" />` : ''}
-          <div class="min-w-0 flex-1">
-            <div class="font-bold text-sm text-zinc-950 truncate">${escapeHtml(row.name)}</div>
-            <div class="text-xs text-amber-900 font-bold">${row.score} / ${row.max_score || ''} pt</div>
+
+      container.innerHTML = top.map((entry, i) => {
+        const avatar = entry.photo
+          ? `<img src="${escapeAttr(entry.photo)}" alt="${escapeAttr(entry.name)}" class="w-10 h-10 rounded-xl object-cover border border-amber-600/50 shrink-0" />`
+          : `<div class="w-10 h-10 rounded-xl bg-amber-200 border border-amber-700/35 flex items-center justify-center text-xs font-extrabold text-amber-950 shrink-0">#${i + 1}</div>`;
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-white/85 border border-zinc-300 flex items-center gap-3">
+            ${avatar}
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-900">${medals[i] || `${i + 1}. vieta`}</div>
+              <div class="text-sm font-bold text-zinc-950 truncate">${escapeHtml(entry.name)}</div>
+              <div class="text-xs font-semibold text-emerald-900">${entry.score} / ${entry.max_score || '?'} pt</div>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderLeaderboard() {
       const container = document.getElementById('leaderboardContainer');
+      if (!container) return;
+
       if (!leaderboard.length) {
-        container.innerHTML = '<p class="text-sm text-zinc-600 py-4">Kopvērtējuma tabula pagaidām ir tukša.</p>';
+        container.innerHTML = `<p class="text-sm text-zinc-700 py-4">Rezultātu tabula pašlaik ir tukša.</p>`;
         return;
       }
 
-      const rows = leaderboard.map((row, idx) => {
-        const startTime = row.started_at
-          ? new Date(row.started_at).toLocaleString('lv-LV', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
-          : '-';
-        const details = Array.isArray(row.details) ? row.details : [];
-        const squaresHtml = details.map(d =>
-          `<span class="inline-flex items-center justify-center w-6 h-6 rounded text-[10px] font-bold border sq-${d.status || 'skipped'}">${d.number}</span>`
-        ).join('');
+      const rows = leaderboard.map((entry, idx) => {
+        const started = entry.started_at
+          ? new Date(entry.started_at).toLocaleTimeString('lv-LV', { hour: '2-digit', minute: '2-digit' })
+          : '—';
+        const avatar = entry.photo
+          ? `<img src="${escapeAttr(entry.photo)}" alt="${escapeAttr(entry.name)}" class="w-8 h-8 rounded-lg object-cover border border-amber-600/40 shrink-0" />`
+          : `<div class="w-8 h-8 rounded-lg bg-zinc-200 border border-zinc-300 flex items-center justify-center text-xs font-bold text-zinc-700 shrink-0">—</div>`;
+
+        const details = Array.isArray(entry.details) ? entry.details : [];
+        const squares = details.map((d, i) => {
+          const num = d.number || i + 1;
+          const st = d.status || 'skipped';
+          return `<span class="inline-flex items-center justify-center w-6 h-6 rounded border text-[10px] font-bold sq-${st}" title="#${num}: ${d.points ?? 0}/${d.maxPoints ?? 1}">${num}</span>`;
+        }).join('');
 
         return `
-          <tr class="border-b border-zinc-300 hover:bg-zinc-200/50 transition">
-            <td class="py-3 pr-3 font-extrabold text-amber-900">#${idx + 1}</td>
+          <tr class="border-b border-zinc-200/90 text-sm">
+            <td class="py-3 pr-3 font-bold text-zinc-900">${idx + 1}</td>
             <td class="py-3 pr-4">
-              <div class="flex items-center gap-2.5 min-w-[160px]">
-                ${row.photo ? `<img src="${row.photo}" class="w-9 h-9 rounded-xl object-cover shrink-0 border border-zinc-300" alt="" />` : `<div class="w-9 h-9 rounded-xl bg-zinc-200 border border-zinc-300 flex items-center justify-center text-xs font-bold text-zinc-800 shrink-0">${escapeHtml(row.name.slice(0, 2).toUpperCase())}</div>`}
-                <span class="font-semibold text-zinc-950 text-sm">${escapeHtml(row.name)}</span>
+              <div class="flex items-center gap-2.5">
+                ${avatar}
+                <span class="font-bold text-zinc-950">${escapeHtml(entry.name)}</span>
               </div>
             </td>
-            <td class="py-3 pr-4 font-extrabold text-emerald-800 whitespace-nowrap">${row.score} pt</td>
-            <td class="py-3 pr-4 text-xs text-zinc-700 whitespace-nowrap">${startTime}</td>
+            <td class="py-3 pr-4 font-extrabold text-amber-900 whitespace-nowrap">${entry.score} / ${entry.max_score || '?'}</td>
+            <td class="py-3 pr-4 text-xs text-zinc-700 whitespace-nowrap">${started}</td>
             <td class="py-3">
-              <div class="flex flex-wrap gap-1 min-w-[260px]">${squaresHtml}</div>
+              <div class="flex flex-wrap gap-1 min-w-[220px]">${squares}</div>
             </td>
           </tr>
         `;
@@ -1173,6 +1209,8 @@
             <input type="text" value="${escapeAttr((q.alt || []).join(', '))}" oninput="questions[${idx}].alt = this.value.split(',').map(s=>s.trim()).filter(Boolean)" placeholder="Alternatīvas / atslēgvārdi (ar komatu)"
               class="px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950" />
           </div>
+          <input type="text" value="${escapeAttr(q.info || '')}" oninput="questions[${idx}].info = this.value" placeholder="Info (paskaidrojums pēc atbildes)"
+            class="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-800" />
         </div>
       `).join('');
     }
@@ -1183,7 +1221,8 @@
         q: '',
         a: '',
         alt: [],
-        points: 1
+        points: 1,
+        info: ''
       });
       renderAdminQuestions();
     }
@@ -1200,7 +1239,8 @@
         q: (q.q || '').trim(),
         a: (q.a || '').trim(),
         alt: Array.isArray(q.alt) ? q.alt : [],
-        points: Number(q.points) === 2 ? 2 : 1
+        points: Number(q.points) === 2 ? 2 : 1,
+        info: (q.info || '').trim()
       }));
       localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(questions));
       updateHomeStats();
@@ -1238,12 +1278,13 @@
             q: item.q || item.question || '',
             a: item.a || item.answer || '',
             alt: Array.isArray(item.alt) ? item.alt : [],
-            points: Number(item.points) === 2 ? 2 : 1
+            points: Number(item.points) === 2 ? 2 : 1,
+            info: item.info || ''
           }));
         } else {
           imported = raw.split('\n').map(line => line.trim()).filter(Boolean).map((line, i) => {
-            const [q, a, pts] = line.split('|').map(s => s.trim());
-            return { id: i + 1, q: q || '', a: a || '', alt: [], points: Number(pts) === 2 ? 2 : 1 };
+            const [q, a, pts, info] = line.split('|').map(s => s.trim());
+            return { id: i + 1, q: q || '', a: a || '', alt: [], points: Number(pts) === 2 ? 2 : 1, info: info || '' };
           });
         }
         if (!imported.length) throw new Error('Empty');
