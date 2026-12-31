@@ -222,6 +222,13 @@
             <p><span class="text-slate-300">Tava atbilde:</span> <strong id="userAnswerEcho" class="text-white"></strong></p>
             <p><span class="text-slate-300">Pareizā atbilde:</span> <strong id="correctAnswerEcho" class="text-white"></strong></p>
           </div>
+
+          <!-- Manuāla punktu korekcija (0, 1 vai 2 atkarībā no maxPoints) -->
+          <div id="manualOverrideBox" class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-slate-300">Koriģēt punktus (ja automātiskā pārbaude kļūdījās):</span>
+            <div id="manualOverrideButtons" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
           <button id="nextQuestionBtn" onclick="nextQuestion()"
             class="mt-2 px-6 py-3 rounded-2xl bg-white text-slate-950 font-bold hover:bg-slate-100 transition">
             Nākamais jautājums
@@ -380,7 +387,7 @@ create table if not exists public.quiz_leaderboard (
       { id: 2, q: "2026. gadā notiek FIFA futbola čempionāts. Kura valsts otro reizi vēsturē iegūst čempiona titulu, pārspējot finālā Argentīnu?", a: "Spānija", alt: [], points: 1 },
       { id: 3, q: "Kura valsts pirmo reizi uzvarēja 2026. gada Eirovīzijas dziesmu konkursā ar dziesmu \"Bangaranga\"?", a: "Bulgārija", alt: [], points: 1 },
       { id: 4, q: "2026. gadā Itālijā notiek Olimpiskās spēles. Latvija izcīna divas medaļas: sudraba un bronzas. Nosauciet sporta veidus, kurās izdodas izcīnīt medaļas:", a: "kamaniņas un šorttreks", alt: ["kamaniņu sports un ātrslidošana", "kamaniņas", "šorttreks", "kamaniņu sports", "ātrslidošana"], points: 2 },
-      { id: 5, q: "Gada pirmajā pusē no mums aiziet kāds pasaulslavens cilvēks. Vai pareizāk būtu teikt: \"Viņš liek mums visiem liek aiziet prom no viņa\". Nosauciet viņu.", a: "Čaks Noriss", alt: [], points: 1 },
+      { id: 5, q: "Gada pirmajā pusē no mums aiziet kāds pasaulslavens cilvēks. Vai pareizāk būtu teikt: \"Viņš liek mums visiem aiziet prom no viņa, nevis otrādi.\" :) Nosauciet viņu.", a: "Čaks Noriss", alt: [], points: 1 },
       { id: 6, q: "1. aprīlī NASA startē vēsturisku misiju, kuras laikā aplido mēnesi 6545km attālumā un pārspēj Apollo 13 rekordu par tālāko lidojumu kosmosā. Kā sauca šo misiju?", a: "Artemis 2", alt: [], points: 1 },
       { id: 7, q: "Februārī divas valstis izdomā \"uzspēlēt\" kariņu ar kādu citu valsti, tādējādi izveidojot pasaulslavenu \"pudeles kakliņu\", kas uz laiku sašaurina svarīgu pasaules \"asinsriti\". Nosauciet šo \"pudeles kakliņu\".", a: "Hormuzas šaurums", alt: [], points: 1 },
       { id: 8, q: "15. saeimas vēlēšanās bija zema vēlētāju aktivitāte. Apvienotais saraksts sasniedz procentuāli augstāko iegūto balsu skaitu: 35,29% no nodotajām balsīm. Bet tas nav lielākais absolūtais balsu skaits, ko kāda partija ir saņēmusi. 1993. gadā 5. saeimas vēlēšanās kāda partija saņem 362473 balsis, kas ir absolūtais rekords. Nosauciet šo partiju.", a: "Latvijas ceļš", alt: [], points: 1 },
@@ -388,17 +395,17 @@ create table if not exists public.quiz_leaderboard (
       { id: 10, q: "2. janvārī Latvija sāka divu gadu pilnvaru termiņu kādas nozīmīgas starptautiskas organizācijas Drošības padomē. Nosauciet organizāciju.", a: "Apvienoto Nāciju Organizācijas Drošības padome", alt: ["ANO"], points: 1 },
       { id: 11, q: "Augusta sākumā kādu nacionālo parku izskraida dalībnieki no vairāk kā 50 valstīm, kas ir vēsturiski pirmais šāda veida (UTMB) skrējiens Latvijā. Nosauciet parku, kurā notiek skrējiens.", a: "Gaujas Nacionālais parks", alt: [], points: 1 },
       { id: 12, q: "22. augustā Latvijā plosās pēdējo 20 gadu laikā spēcīgākā vētra, kas bez elektrības pat uz vairākām dienām atstāj ap 277 tūkstošu mājsaimniecību. Kāds vārds tika piešķirts vētrai?", a: "Priska", alt: [], points: 1 },
-      { id: 13, q: "12. septembrī tika pieķerts labklājības ministrs Reinis Uzulnieks vadot automašīnu alkohola reibumā. Cik promiles (veselas) tika konstatētas viņa izelpā?", a: "Trīs", alt: ["3"], points: 1 },
+      { id: 13, q: "Šogad vadot automašīnu alkohola reibumā tika pieķerts gan Normunds Rutulis, gan labklājības ministrs Reinis Uzulnieks. Cik promiles (veselas) tika konstatētas Reiņa izelpā?", a: "Trīs", alt: ["3"], points: 1 },
       { id: 14, q: "Šogad kāds prezidents piespiedu kārtā pameta savu posteni. Nosauciet šo uzņēmumu", a: "Latvijas mobilais telefons", alt: ["LMT"], points: 1 },
       { id: 15, q: "Maijā, mēģinot iekarot šo virsotni, iet bojā trīs alpīnisti no Latvijas. Nosauciet virsotni, kuru tie vēlējās iekarot?", a: "Denali", alt: [], points: 1 },
       { id: 16, q: "Gada sākumā no mums aiziet kāda slavena dāma Latvijā un Eiropā. Un iznāk arī filma par viņu. Kā sauc šo personu?", a: "Uļjana Semjonova", alt: ["Uļa"], points: 1 },
       { id: 17, q: "2026. gada 1. februārī Losandželosā notikušajā 68. balvu pasniegšanas ceremonijā latviešu diriģents Andris Nelsons ieguva divas godalgas, papildinot savu karjeras kolekciju līdz piecām statuetēm. Nosauciet šo pasniegšanas ceremoniju.", a: "Grammy", alt: [], points: 1 },
-      { id: 18, q: "26. augustā Nepālā notiek liela traģēdija, kad bojā iet arī 33 Latvijas valsts piederīgie. Kas izraisīja jeb uzsāka šo dabas dabas kataklizmu?", a: "Ledus", alt: [], points: 1 },
+      { id: 18, q: "26. augustā Nepālā notiek liela traģēdija, kad bojā iet arī 33 Latvijas valsts piederīgie. Kas izraisīja jeb uzsāka šo dabas dabas kataklizmu?", a: "Ledus gabals", alt: ["ledus", "Ledus"], points: 1 },
       { id: 19, q: "Pēc 16. gadu valdīšanas no varas Ungārijā tiek \"atbrīvots\" Viktors Orbāns. Nosauciet jaunā premjerministra uzvārdu.", a: "Maģars", alt: [], points: 1 },
       { id: 20, q: "No janvāra ar Eiro mēs varam norēķināties nu jau 21. valstī (+1). Nosauciet valsti, kas pievienojās šogad eirozonai.", a: "Bulgārija", alt: [], points: 1 },
       { id: 21, q: "Septembrī tika paziņots par jaunas, aptuveni 362 miljonus gadus senas devona perioda plaušzivju sugas — Jumisodus latus — atklāšanu Latvijā. Fosilija tika atrasta Kurzemē, Cieceres upes baseinā, un nosaukta par godu kādai latviešu dievībai. Nosauciet šo dievību.", a: "Jumis", alt: [], points: 1 },
       { id: 22, q: "Interesanti, ka šī gada laikā vēl kāds prezidents ir \"spiests pamest\" savu posteni. Nosauciet valsti, kuru viņam nācās pamest.", a: "Venecuēla", alt: [], points: 1 },
-      { id: 23, q: "ASV notiek vidustermiņa vēlēšanas, kas pēc 20 gadu pārtraukum šī partija iegūst pārsvaru gan senātā, gan pārstāvju palātā. Nosauciet partiju.", a: "Demokrātu partija", alt: [], points: 1 },
+      { id: 23, q: "ASV notiek vidustermiņa vēlēšanas, kur pēc 20 gadu pārtraukum šī partija iegūst pārsvaru gan senātā, gan pārstāvju palātā. Nosauciet partiju.", a: "Demokrātu partija", alt: ["demokrāti"], points: 1 },
       { id: 24, q: "12. Janvārī svētkus svin kāda ievērojama persona un liela daļa Latvijas sabiedrības un mediji sveic jubilāru dzimšanas dienā. Cik gadu jubileju svin šis jubilārs?", a: "90", alt: [], points: 1 },
       { id: 25, q: "Aizputē šogad notika kāda interesanta sadursme starp divām būtnēm, kas izsauc plašu ažiotāžu sabiedriskajos mēdijos. Nosauciet šīs būtnes.", a: "Ezis un āpsis", alt: ["Ezis", "Āpsis"], points: 2 },
       { id: 26, q: "Šis gads iezīmējas arī ar straujiem kiberincedenta pieaugumiem, kas skar arī vietējos uzņēmumus: CSDD, Airbaltic, LVM utt. Arī pasaulē notiek vairāki lieli incidenti (Binance, PHP, Canvas, Danfoss), bet vienu no mēnešiem nosauc līdzīgi kā \"Black Friday\" dēļ daudzajiem notikumiem. Nosauciet šo mēnesi.", a: "Oktobris", alt: [], points: 1 }
@@ -436,16 +443,31 @@ create table if not exists public.quiz_leaderboard (
     function subscribeRealtime() {
       if (!supabaseClient) return;
       try {
-        supabaseClient
+        // Canvas / sandboxed iframes can block WebSocket connections with SecurityError
+        if (typeof window.WebSocket === 'undefined' || window.location.protocol === 'blob:') {
+          return;
+        }
+        const channel = supabaseClient
           .channel('quiz_leaderboard_changes')
           .on('postgres_changes', { event: '*', schema: 'public', table: 'quiz_leaderboard' }, async () => {
             await loadLeaderboard(false);
             renderTop3();
             renderLeaderboard();
-          })
-          .subscribe();
+          });
+
+        const subscribeResult = channel.subscribe((status, err) => {
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || err) {
+            try {
+              supabaseClient.removeChannel(channel);
+            } catch (_) {}
+          }
+        });
+
+        if (subscribeResult && typeof subscribeResult.catch === 'function') {
+          subscribeResult.catch(() => {});
+        }
       } catch (e) {
-        console.warn('Realtime subscription skipped:', e);
+        console.warn('Realtime WebSocket disabled in this environment:', e);
       }
     }
 
@@ -738,25 +760,7 @@ create table if not exists public.quiz_leaderboard (
       document.getElementById('feedbackBox').classList.add('hidden');
     }
 
-    function submitAnswer(skipped = false) {
-      if (gameState.submittedCurrent) return;
-      const q = questions[gameState.index];
-      const raw = skipped ? '' : document.getElementById('answerInput').value.trim();
-      const evalRes = evaluateAnswer(raw, q);
-
-      const record = {
-        number: gameState.index + 1,
-        question: q.q,
-        userAnswer: raw || '(nav atbildēts)',
-        correctAnswer: q.a,
-        status: evalRes.status,
-        points: evalRes.points,
-        maxPoints: evalRes.maxPoints
-      };
-      gameState.answers.push(record);
-      gameState.submittedCurrent = true;
-
-      document.getElementById('answerForm').classList.add('hidden');
+    function applyFeedbackVisuals(record) {
       const box = document.getElementById('feedbackBox');
       box.className = 'mt-6 p-5 rounded-2xl border space-y-3';
 
@@ -782,10 +786,65 @@ create table if not exists public.quiz_leaderboard (
       document.getElementById('feedbackPoints').textContent = `+${record.points} / ${record.maxPoints} pt`;
       document.getElementById('userAnswerEcho').textContent = record.userAnswer;
       document.getElementById('correctAnswerEcho').textContent = record.correctAnswer;
+      renderManualOverrideButtons(record);
+    }
+
+    function renderManualOverrideButtons(record) {
+      const container = document.getElementById('manualOverrideButtons');
+      const allowed = record.maxPoints === 2 ? [0, 1, 2] : [0, 1];
+      container.innerHTML = allowed.map(pts => {
+        const active = record.points === pts;
+        const activeCls = active
+          ? 'bg-amber-400 text-slate-950 border-amber-300 font-extrabold'
+          : 'bg-black/25 text-slate-200 border-white/15 hover:bg-white/15';
+        return `<button type="button" onclick="setManualPoints(${pts})" class="px-3 py-1.5 rounded-xl border text-xs transition ${activeCls}">${pts} pt</button>`;
+      }).join('');
+    }
+
+    function setManualPoints(pts) {
+      const lastIdx = gameState.answers.length - 1;
+      if (lastIdx < 0) return;
+      const record = gameState.answers[lastIdx];
+      const maxPts = Number(record.maxPoints) === 2 ? 2 : 1;
+      const clamped = Math.max(0, Math.min(maxPts, Number(pts)));
+
+      record.points = clamped;
+      if (clamped === 0) {
+        record.status = record.userAnswer === '(nav atbildēts)' ? 'skipped' : 'wrong';
+      } else if (clamped >= maxPts) {
+        record.status = 'correct';
+      } else {
+        record.status = 'partial';
+      }
+
+      applyFeedbackVisuals(record);
+      showToast(`Punkti atjaunināti: ${clamped} / ${maxPts} pt.`);
+    }
+
+    function submitAnswer(skipped = false) {
+      if (gameState.submittedCurrent) return;
+      const q = questions[gameState.index];
+      const raw = skipped ? '' : document.getElementById('answerInput').value.trim();
+      const evalRes = evaluateAnswer(raw, q);
+
+      const record = {
+        number: gameState.index + 1,
+        question: q.q,
+        userAnswer: raw || '(nav atbildēts)',
+        correctAnswer: q.a,
+        status: evalRes.status,
+        points: evalRes.points,
+        maxPoints: evalRes.maxPoints
+      };
+      gameState.answers.push(record);
+      gameState.submittedCurrent = true;
+
+      document.getElementById('answerForm').classList.add('hidden');
+      applyFeedbackVisuals(record);
 
       const isLast = gameState.index === questions.length - 1;
       document.getElementById('nextQuestionBtn').textContent = isLast ? 'Pabeigt viktorīnu' : 'Nākamais jautājums';
-      box.classList.remove('hidden');
+      document.getElementById('feedbackBox').classList.remove('hidden');
     }
 
     async function nextQuestion() {
